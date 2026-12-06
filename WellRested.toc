@@ -1,0 +1,12 @@
+## Interface: 16001
+## Title: Well Rested |cffaaaaaa- rested XP of your alts|r
+## Title-deDE: Well Rested |cffaaaaaa- Ruhebonus deiner Twinks|r
+## IconTexture: Interface\AddOns\WellRested\media\icon
+## Notes: Shows the rested XP of your chosen characters at login and with /wellrested, including the Well Rested legacy talent.
+## Notes-deDE: Zeigt beim Einloggen und mit /wellrested den Ruhebonus der gewählten Charaktere, inklusive Vermächtnistalent Gut ausgeruht.
+## Author: citizen-17
+## Version: 1.0.0
+## X-License: GPL-3.0-or-later
+## SavedVariables: WellRestedDB
+
+WellRested.lua
