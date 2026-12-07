@@ -5,7 +5,7 @@
 ## Notes: Shows the rested XP of your chosen characters at login and with /wellrested, including the Well Rested legacy talent.
 ## Notes-deDE: Zeigt beim Einloggen und mit /wellrested den Ruhebonus der gewählten Charaktere, inklusive Vermächtnistalent Gut ausgeruht.
 ## Author: citizen-17
-## Version: 1.0.0
+## Version: 1.0.1
 ## X-License: GPL-3.0-or-later
 ## SavedVariables: WellRestedDB
 

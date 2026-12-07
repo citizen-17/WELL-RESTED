@@ -5,6 +5,7 @@ local TREE, TALENTED = 1188, 110298 -- legacy Adventure tree, Well Rested leads 
 local RATE = 0.05 / 28800 -- share of a level per second in a rest area, a quarter elsewhere
 local CAP = 1.5
 local PER_RANK = 0.04 -- Well Rested raises rate and cap by this per rank
+local LINE = "|TInterface\\Buttons\\WHITE8X8:2:300:0:0:8:8:0:8:0:8:102:187:255|t" -- blue line above and below the chat list
 
 local T = GetLocale() == "deDE" and {
     full = "voll", eta = "|cff%02x%02x00%d %%|r |cffaaaaaa(voll in %s)|r", d = "%d T. %d Std.", h = "%d Std.", m = "%d Min.",
@@ -73,9 +74,11 @@ local function Status(c)
     return left, T.eta:format(r, g, math.floor(share * 100 + 0.001), Duration(left))
 end
 
+-- Class colored name and the level in gray
 local function Name(c)
     local color = C_ClassColor.GetClassColor(c.class)
-    return color and color:WrapTextInColorCode(c.name) or c.name
+    local name = color and color:WrapTextInColorCode(c.name) or c.name
+    return name .. " |cffaaaaaa(" .. T.level:format(c.level) .. ")|r"
 end
 
 local function Print(asked)
@@ -83,14 +86,16 @@ local function Print(asked)
     for _, c in pairs(db) do
         if c.track then
             local left, text = Status(c)
-            list[#list + 1] = { left, "   " .. Name(c) .. ": " .. text }
+            list[#list + 1] = { left, "    " .. Name(c) .. ": " .. text }
         end
     end
     if #list == 0 and not asked then return end
     table.sort(list, function(a, b) return a[1] < b[1] end)
+    print(LINE)
     print("|cff66bbffWell Rested|r")
     for _, e in ipairs(list) do print(e[2]) end
-    if #list == 0 then print("   " .. T.none) end
+    if #list == 0 then print("    " .. T.none) end
+    print(LINE)
 end
 
 local f = CreateFrame("Frame")
@@ -148,7 +153,7 @@ page:SetScript("OnShow", function()
         local _, text = Status(c)
         row.key = k
         row:SetChecked(c.track)
-        row.label:SetText(Name(c) .. " (" .. T.level:format(c.level) .. "): " .. text)
+        row.label:SetText(Name(c) .. ": " .. text)
         row:SetHitRectInsets(0, -(row.label:GetStringWidth() + 4), 0, 0)
         row:Show()
     end
