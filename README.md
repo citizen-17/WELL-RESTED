@@ -18,7 +18,7 @@ Options > AddOns > Well Rested lists all characters below max level that have lo
 
 - Characters at max level are not listed, but they see the list of the others.
 - The page also shows the Well Rested rank of the character you are playing.
-- Deleted characters stay on the page. Uncheck them to keep them out of the chat.
+- Deleted characters are removed at your next login.
 
 ## Commands
 
@@ -51,7 +51,7 @@ Unter Optionen > AddOns > Well Rested stehen alle Charaktere unter der Höchstst
 
 - Charaktere auf Höchststufe stehen nicht in der Liste, sehen aber die der anderen.
 - Die Seite zeigt auch den Rang von Gut ausgeruht des Charakters, den du gerade spielst.
-- Gelöschte Charaktere bleiben auf der Seite. Nimm den Haken raus, dann stehen sie nicht mehr im Chat.
+- Gelöschte Charaktere werden beim nächsten Einloggen entfernt.
 
 ## Befehle
 

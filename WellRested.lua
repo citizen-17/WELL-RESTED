@@ -35,7 +35,8 @@ local function Rank()
     if ok then return rank end
 end
 
-local function Save(leaving)
+-- event is nil for the command and the options page
+local function Save(event, login)
     if GameRulesUtil.IsPlayerAtEffectiveMaxLevel() then
         db[key] = nil
         return
@@ -48,10 +49,23 @@ local function Save(leaving)
         local first, last = UnitName("player") -- Forever returns the surname second
         c.name = last and last ~= "" and first .. " " .. last or first
         c.class, c.level, c.xp = select(2, UnitClass("player")), UnitLevel("player"), xp
-        c.rested, c.resting = GetXPExhaustion() or 0, IsResting()
-        if not leaving then c.rank = Rank() or c.rank end
+        c.rested = GetXPExhaustion() or 0
+        if event ~= "PLAYER_LEAVING_WORLD" then -- the game drops the rest state while logging out
+            -- an inn's rest state comes a moment after login, the stored one holds until then
+            c.resting = IsResting() or login and c.resting or false
+            if event ~= "PLAYER_UPDATE_RESTING" then c.rank = Rank() or c.rank end
+        end
     end
     if c then c.time = GetServerTime() end
+end
+
+-- Drop characters the game no longer lists for this account, such as deleted ones
+local function Prune()
+    local others = Enum.AutoCompleteEntryFlag.AccountCharacter -- all characters of the account but this one
+    if #C_AutoComplete.GetAutoCompleteResults("", 1, 0, true, others, 0) == 0 then return end -- no list, keep all
+    for k, c in pairs(db) do
+        if k ~= key and not C_AutoComplete.IsRecognizedName(c.name, others, 0) then db[k] = nil end
+    end
 end
 
 local function Duration(s)
@@ -101,12 +115,21 @@ end
 local f = CreateFrame("Frame")
 f:RegisterEvent("PLAYER_ENTERING_WORLD")
 f:RegisterEvent("PLAYER_LEAVING_WORLD")
+f:RegisterEvent("PLAYER_UPDATE_RESTING")
 f:SetScript("OnEvent", function(_, event, login)
     WellRestedDB = WellRestedDB or {}
     db, key = WellRestedDB, key or UnitGUID("player")
-    Save(event == "PLAYER_LEAVING_WORLD")
-    if login then Print() end
+    if not key then return end -- not known before login
+    Save(event, login)
+    if login then
+        Prune()
+        Print()
+    end
 end)
+
+-- the game gives no values while logging out, so save when it is asked for
+hooksecurefunc("Logout", function() Save() end)
+hooksecurefunc("Quit", function() Save() end)
 
 SLASH_WELLRESTED1 = "/wellrested"
 SlashCmdList.WELLRESTED = function()
